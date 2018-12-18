@@ -3,9 +3,9 @@ Roadmap of implementation
 Targeting the following core functions:
 Git commands
 * init
-* clone
+* clone - Buggy/Unfinished
 * add
-* log
+* log - Broken
 * checkout
 * commit
 * fetch
@@ -13,6 +13,6 @@ Git commands
 * push
 
 Plumbing functions
-* cat-file
-* index-pack
-* hash-object
+* cat-file - Works
+* index-pack - Unfinished
+* hash-object - Works but unfinished
