@@ -15,4 +15,8 @@ Git commands
 Plumbing functions
 * cat-file - Works
 * index-pack - Unfinished
-* hash-object - Works but unfinished
+* hash-object - Works for loose objects, but unfinished
+
+Long-Term Plans:
+Reduce the number of lseek() calls
+Implement buffered reading, rather than single bytes at a time. Ensure that the buffer is full prior to inflating large files
