@@ -1,7 +1,15 @@
-Welcome to the opengit wiki!
+Welcome to the Opengit wiki!
 
-Please see the [https://github.com/khanzf/opengit/wiki/Roadmap](Roadmap) for the general direction.
+OpenGit is a BSD-licensed drop-in git replacement. The project goals are twofold:
 
-Technical Notes:
+A. Develop a laterally compatible BSD-licensed git replacement.
+B. Provide a BSD-licensed git library.
 
-Object retrieval process
+The project is specifically written for FreeBSD with active deference to OpenBSD. Please note that this code is under heavy development.
+
+* [Roadmap](Roadmap) for the project general direction.
+* [Object Retrieval Process](Object-Retrieval-Process)
+* [TODO](TODO)
+
+# Contact
+Please contact us on `##opengit` on Freenode.
