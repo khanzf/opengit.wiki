@@ -46,7 +46,7 @@ This function will identify the object type and size. If the object is a deltifi
 
 TODO: Implement return values
 
-# Assemblying Deltafied objects
+# Assemblying Deltified objects
 
 The assembly should take place in the handler function. This is done with the `pack_delta_content` function. Currently it only works for a single packfile. Long-term, it should seemlessly work between multiple packfiles and loose objects.
 
