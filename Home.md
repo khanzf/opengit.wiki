@@ -8,8 +8,11 @@ B. Provide a BSD-licensed git library.
 The project is specifically written for FreeBSD with active deference to OpenBSD. Please note that this code is under heavy development.
 
 * [Roadmap](Roadmap) for the project general direction.
-* [Object Retrieval Process](Object-Retrieval-Process)
 * [TODO](TODO)
+
+# Technical Notes
+
+* [Object Retrieval Process](Object-Retrieval-Process)
 
 # Contact
 Please contact us on `##opengit` on Freenode.
