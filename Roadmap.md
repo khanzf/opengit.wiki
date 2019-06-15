@@ -1,6 +1,6 @@
 Roadmap of implementation
 
-An initial release will consist of the following functions:
+An initial release will consist of the following features:
 
 * init
 * clone
