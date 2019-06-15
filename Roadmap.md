@@ -1,22 +1,17 @@
 Roadmap of implementation
 
-Targeting the following core functions:
-Git commands
+An initial release will consist of the following functions:
+
 * init
-* clone - Buggy/Unfinished
-* add
-* log - Broken
+* clone
+* log
 * checkout
-* commit
 * fetch
 * diff
-* push
+* pull
+* reset
+* cat-file
 
-Plumbing functions
-* cat-file - Works
+Plumbing functions that not necessarily be in the initial release, but are highly sought after.
 * index-pack - Unfinished
 * hash-object - Works for loose objects, but unfinished
-
-Long-Term Plans:
-Reduce the number of lseek() calls
-Implement buffered reading, rather than single bytes at a time. Ensure that the buffer is full prior to inflating large files
