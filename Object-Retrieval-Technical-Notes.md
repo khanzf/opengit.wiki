@@ -1,4 +1,4 @@
-Objects in git are addressed by their 40-character SHA1 hash. Objects can either be stored as a loose object (in the files `.git/objects/[2-characters]/[Remaining 38-characters]`) or in pack files `~/.git/objects/pack/pack-[40-characters].pack`.
+Objects in git are addressed by their 40-character SHA1 hash. Objects can either be stored as a loose objector in pack files.
 
 # Loose object retriever
 
@@ -79,3 +79,42 @@ End if for-loop
 ## TODO
 1. This function should be abstracted for both pack and loose objects.
 1. Work between multiple packfiles and loose objects.
+
+# Implementation example
+
+The standard code path to retrieve an object is as follows:
+~~~~
+struct decompressed_object decompressed_object;
+
+if (loose_content_handler(smart_head->sha, NULL, NULL, buffer_cb, &decompressed_object))
+     pack_content_handler(smart_head->sha, pack_buffer_cb, &decompressed_object);
+~~~~
+
+If `loose_content_handler` fails, it will automatically search under `pack_content_handler`. Both functions take a handler function to process the decompressed object. If the object is deltified, it will require further assembly.
+
+### TODO
+Convert this to a macro.
+
+## Pack Assembly process
+
+Pack file can contain deltified objects. Therefore, its handler typically function takes the following form:
+
+~~~~
+void
+FOO_pack_cb(int packfd, struct objectinfo *objectinfo, void *pargs)
+{
+        struct FOO_args *FOO_args = pargs;
+        if (objectinfo->ptype != OBJ_OFS_DELTA) {
+                lseek(packfd, objectinfo->offset + objectinfo->used, SEEK_SET);
+                deflate_caller(packfd, NULL, NULL, FOO_cb, FPP_args);
+                / Do something here */
+        }
+        else {
+                pack_delta_content(packfd, objectinfo, NULL);
+                /* Do something with objectinfo here */
+                /* Make sure to free data */
+                free(objectinfo->data);
+                free(objectinfo->deltas);
+        }
+}
+~~~~
