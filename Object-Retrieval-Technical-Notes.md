@@ -4,7 +4,12 @@ Objects in git are addressed by their 40-character SHA1 hash. Objects can either
 
 The standard function to retrieve loose objects is loose_content_handler, located in lib/loose.c.
 
-`int loose_content_handler(char *sha, deflated_handler deflated_handler, void *darg, inflated_handler inflated_handler, void *iarg)`
+```c
+int
+loose_content_handler(char *sha,
+                      deflated_handler deflated_handler, void *darg,
+                      inflated_handler inflated_handler, void *iarg)
+```
 
 If the object is a loose argument, the function returns 0. Otherwise, it returns 1 to indicate that the object was not found.
 
