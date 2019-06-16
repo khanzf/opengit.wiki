@@ -12,7 +12,7 @@ The project is specifically written for FreeBSD with active deference to OpenBSD
 
 # Technical Notes
 
-* [Object Retrieval Process](Object-Retrieval-Process)
+* [Object Retrieval Technical Notes](Object-Retrieval-Technical-Notes)
 
 # Contact
 Please contact us on `##opengit` on Freenode.
