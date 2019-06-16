@@ -1,4 +1,4 @@
-Objects in git are addressed by their 40-character SHA1 hash. Objects can either be stored as a loose objector in pack files.
+Objects in git are addressed by their 40-character SHA1 hash. Objects can either be stored as a loose objecto in pack files.
 
 # Loose object retriever
 
@@ -10,8 +10,7 @@ If the object is a loose argument, the function returns 0. Otherwise, it returns
 
 Arguments:
 1. The `sha` is the 40-byte character string of the sha (note, not the 20-byte binary array) to be retrieved.
-2. `deflated_handler` is a pointer to the function that handles how zlib deflated bytes should be processed. `darg` is a pointer any arguments that the handler may utilize. In practice, this is not used by loose objects and both values are set to `NULL` and may be removed.
-3. `inflated_handler` is a pointer to the function that handles how deflated bytes should be handled. `iarg` is a pointer to any arguments that the handler may utilize.` The `inflated_handler` allows for the multiple methods to process the retrieved object, both in-line with decompression or to return stored data to the calling function. 
+2. `inflated_handler` is a pointer to the function that handles how deflated bytes should be handled. `iarg` is a pointer to any arguments that the handler may utilize.` The `inflated_handler` allows for the multiple methods to process the retrieved object, both in-line with decompression or to return stored data to the calling function. 
 
 Return values: If the object is a loose argument, the function returns 0. Otherwise, it returns 1 to indicate that the object was not found.
 Missing: 
