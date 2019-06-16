@@ -86,12 +86,12 @@ End if for-loop
 # Implementation example
 
 The standard code path to retrieve an object is as follows:
-~~~~
+```c
 struct decompressed_object decompressed_object;
 
 if (loose_content_handler(smart_head->sha, NULL, NULL, buffer_cb, &decompressed_object))
      pack_content_handler(smart_head->sha, pack_buffer_cb, &decompressed_object);
-~~~~
+```
 
 If `loose_content_handler` fails, it will automatically search under `pack_content_handler`. Both functions take a handler function to process the decompressed object. If the object is deltified, it will require further assembly.
 
@@ -102,7 +102,7 @@ Convert this to a macro.
 
 Pack file can contain deltified objects. Therefore, its handler typically function takes the following form:
 
-~~~~
+```c
 void
 FOO_pack_cb(int packfd, struct objectinfo *objectinfo, void *pargs)
 {
@@ -120,4 +120,4 @@ FOO_pack_cb(int packfd, struct objectinfo *objectinfo, void *pargs)
                 free(objectinfo->deltas);
         }
 }
-~~~~
+```
