@@ -44,7 +44,10 @@ This function will call `pack_object_header` which populates the `struct objecti
 
 This function will identify the object type and size. If the object is a deltified object, it will recursively seek out the delta object,  until it determines the base object's type. Along each step, it will update the number of delta objects and their relative locations in the file. when it determines the base, it will set the appropriate `objectinfo->ftype` value.
 
-TODO: Implement return values
+***
+
+### TODO
+Implement return values, match `loose_content_handler` return values.
 
 # Assemblying Deltified objects
 
