@@ -110,7 +110,7 @@ FOO_pack_cb(int packfd, struct objectinfo *objectinfo, void *pargs)
         if (objectinfo->ptype != OBJ_OFS_DELTA) {
                 lseek(packfd, objectinfo->offset + objectinfo->used, SEEK_SET);
                 deflate_caller(packfd, NULL, NULL, FOO_cb, FPP_args);
-                / Do something here */
+                /* Do something here */
         }
         else {
                 pack_delta_content(packfd, objectinfo, NULL);
